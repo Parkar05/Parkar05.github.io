@@ -45,7 +45,7 @@ window.PORTFOLIO = {
   },
 
   // Visitor stats: create a free account at goatcounter.com and paste your code, e.g. "parkar05"
-  goatcounter: "",
+  goatcounter: "parkar05",
 
   churn: {
     app:  "https://churnradar-telcom.streamlit.app/",           // Streamlit app URL
