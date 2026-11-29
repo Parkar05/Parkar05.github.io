@@ -26,7 +26,7 @@ BI, Data & Business Analyst based in Kuwait, open to roles across the GCC. 4+ ye
 ## Contact
 📧 [mohammedaliparkar123@gmail.com](mailto:mohammedaliparkar123@gmail.com) · 💼 [LinkedIn](https://www.linkedin.com/in/mohammedaliparkar/) · 📄 [CV](https://parkar05.github.io/assets/Mohammed_Parkar_CV.pdf)
 
-Available to join 18 Jan – 7 Feb 2027.
+Available to join after 18 Jan 2027.
 
 ---
 <sub>Built with plain HTML, CSS & JavaScript, hosted on GitHub Pages. Setup notes: [SETUP.md](SETUP.md).</sub>
