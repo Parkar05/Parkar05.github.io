@@ -15,10 +15,10 @@ window.PORTFOLIO = {
   openTo: "Open to BI, Data & Business Analyst roles · Kuwait · Saudi Arabia · Qatar · UAE · GCC",
 
   reports: {
-    "b2b-360":                "",   // B2B 360° Management Dashboard
-    "lead-tracking":          "",   // Lead Tracking Dashboard
-    "mobility-incentive":     "",   // Mobility Incentive Dashboard
-    "enterprise-achievement": ""    // Enterprise Achievement Dashboard
+    "b2b-360":                "https://app.powerbi.com/view?r=eyJrIjoiYjE1ODVmZmItNzI0YS00Yzg2LTgwYjEtYTJkMmNmZTU0YzhlIiwidCI6IjYzYmFhYjgzLThhYzAtNGQ5My1iOThmLTI2NmIzOGI0NzhlZCJ9&pageName=41a7165a3e3eeb131a46",   // B2B 360° Management Dashboard
+    "lead-tracking":          "https://app.powerbi.com/view?r=eyJrIjoiNzg5ZTFkZWYtZWY3NS00Y2FlLTkzMTYtZjQyMTgyNDk1MDk1IiwidCI6IjYzYmFhYjgzLThhYzAtNGQ5My1iOThmLTI2NmIzOGI0NzhlZCJ9&pageName=41dee608fc142563aa97",   // Lead Tracking Dashboard
+    "mobility-incentive":     "https://app.powerbi.com/view?r=eyJrIjoiZDAyNDEyZWYtNzFhNS00MDc2LWI1OGQtOWE4YjE2MjdiZjJlIiwidCI6IjYzYmFhYjgzLThhYzAtNGQ5My1iOThmLTI2NmIzOGI0NzhlZCJ9&pageName=1719d4ab5d005a094004",   // Mobility Incentive Dashboard
+    "enterprise-achievement": "https://app.powerbi.com/view?r=eyJrIjoiMjg5MGUxYjItNDY1Zi00NTY4LWI1MWItMmY4NjRmZWIyM2I3IiwidCI6IjYzYmFhYjgzLThhYzAtNGQ5My1iOThmLTI2NmIzOGI0NzhlZCJ9&pageName=5037b131c7bddec6b60e"    // Enterprise Achievement Dashboard
   },
 
   // Profile photo (put the file in assets/, e.g. "assets/photo.jpg")
