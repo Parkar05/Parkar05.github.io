@@ -293,3 +293,10 @@ pre .s{color:#FCD34D}
 .wake-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
 .note.info{background:var(--accent-soft);border-color:#B7E4DC;color:#0B5E54}
 .thumb{background-position:top left}
+
+/* desktop-viewing note above live reports */
+.desk-note{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1E3A8A;border-radius:10px;font-size:14px;line-height:1.45}
+.desk-note svg{width:20px;height:20px;flex:none}
+.desk-note .desk-mobile{display:none}
+@media(max-width:820px){.desk-note .desk-mobile{display:inline}}
+.desk-note.home{margin:14px 0 22px;max-width:760px}

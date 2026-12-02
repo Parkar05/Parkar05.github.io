@@ -21,6 +21,13 @@
   // Initials badge
   setText("[data-initials]", (C.name || "").split(/\s+/).map(function (w) { return w[0] || ""; }).join("").slice(0, 2).toUpperCase());
 
+  function deskNote(mobileTip) {
+    var note = document.createElement("p");
+    note.className = "desk-note";
+    note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>' +
+      '<span><b>Best viewed on a desktop or laptop.</b>' + (mobileTip ? ' <span class="desk-mobile">' + mobileTip + '</span>' : '') + '</span>';
+    return note;
+  }
   // Live report embeds
   document.querySelectorAll("[data-report]").forEach(function (box) {
     var key = box.getAttribute("data-report");
@@ -31,9 +38,12 @@
       f.src = url; f.title = box.getAttribute("data-title") || "Power BI report";
       f.setAttribute("allowfullscreen", "true"); f.loading = "lazy";
       box.innerHTML = ""; box.appendChild(f); box.classList.add("live");
+      box.parentNode.insertBefore(deskNote("On a phone, tap \u201cOpen full screen\u201d and turn your phone sideways."), box);
       if (full) full.href = url;
     } else if (full) { full.style.display = "none"; }
   });
+  var ph = document.querySelector("#projects h2");
+  if (ph) { var hn = deskNote("The dashboards and app work on phones too, but a bigger screen shows much more."); hn.classList.add("home"); ph.parentNode.insertBefore(hn, ph.nextSibling); }
   // Card status pills
   document.querySelectorAll("[data-status]").forEach(function (el) {
     var key = el.getAttribute("data-status");
@@ -46,6 +56,7 @@
   setHref("[data-churn-repo]", C.churn && C.churn.repo);
   var cbox = document.querySelector("[data-churn-embed]");
   if (cbox && C.churn && C.churn.app) {
+    cbox.parentNode.insertBefore(deskNote("On a phone, turn it sideways for more room."), cbox);
     var prev = C.churn.preview || "";
     cbox.innerHTML = '<button class="launch" type="button">' +
       (prev ? '<img src="' + (prev.indexOf("http") === 0 ? prev : "../" + prev) + '" alt="ChurnRadar app preview">' : '') +
