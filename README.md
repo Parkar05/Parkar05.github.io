@@ -9,7 +9,7 @@ BI, Data & Business Analyst based in Kuwait, open to roles across the GCC. 4+ ye
 | Project | What it shows | Stack |
 |---|---|---|
 | [**B2B 360° Management Dashboard**](https://parkar05.github.io/projects/b2b-360.html) | One executive view across financials, base, sales, churn, devices, pipeline and incentives. 13 drill-through pages, 400+ DAX measures | Power BI · DAX · Power Query · PostgreSQL · Oracle · SharePoint |
-| [**Enterprise Lead Tracking**](https://parkar05.github.io/projects/lead-tracking.html) | Shows each KAM where every lead is and which team owns it. Saves ~30 min per KAM per day | Power BI · DAX · SharePoint Lists |
+| [**Lead Tracking**](https://parkar05.github.io/projects/lead-tracking.html) | Shows each KAM where every lead is and which team owns it. Saves ~30 min per KAM per day | Power BI · DAX · SharePoint Lists |
 | [**Mobility Sales Incentive**](https://parkar05.github.io/projects/mobility-incentive.html) | Quarterly MRC achievement vs target and payout per KAM, with row-level security | Power BI · DAX · RLS · PostgreSQL |
 | [**Enterprise Sales Achievement**](https://parkar05.github.io/projects/enterprise-achievement.html) | Category targets, cumulative achievement and context-aware payout | Power BI · DAX · RLS · SharePoint |
 | [**B2B Telecom Churn Prediction**](https://github.com/Parkar05/telecom-churn-prediction) | LightGBM churn model with SHAP explanations, served as a Streamlit app | Python · LightGBM · SHAP · Streamlit · Power BI |
