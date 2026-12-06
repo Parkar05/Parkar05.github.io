@@ -38,6 +38,11 @@
       f.src = url; f.title = box.getAttribute("data-title") || "Power BI report";
       f.setAttribute("allowfullscreen", "true"); f.loading = "lazy";
       box.innerHTML = ""; box.appendChild(f); box.classList.add("live");
+      var ov = document.createElement("a");
+      ov.className = "embed-open"; ov.href = url; ov.target = "_blank"; ov.rel = "noopener";
+      ov.setAttribute("aria-label", "Open the interactive report in a new tab");
+      ov.innerHTML = '<span class="embed-open-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Click to open the interactive report</span>';
+      box.appendChild(ov);
       box.parentNode.insertBefore(deskNote("On a phone, tap \u201cOpen full screen\u201d and turn your phone sideways."), box);
       if (full) full.href = url;
     } else if (full) { full.style.display = "none"; }
@@ -62,13 +67,9 @@
       (prev ? '<img src="' + (prev.indexOf("http") === 0 ? prev : "../" + prev) + '" alt="ChurnRadar app preview">' : '') +
       '<span class="launch-btn">▶ Launch the live app</span></button>';
     cbox.classList.add("tall", "has-preview");
-    cbox.querySelector(".launch").addEventListener("click", function () {
-      var f = document.createElement("iframe");
-      f.src = C.churn.app + (C.churn.app.indexOf("?") > -1 ? "&" : "?") + "embed=true";
-      f.title = "Churn prediction app";
-      cbox.innerHTML = '<div class="loading">Starting the app… this can take up to a minute if it was asleep.</div>';
-      cbox.appendChild(f); cbox.classList.add("live");
-    });
+    var lb = cbox.querySelector(".launch");
+    lb.querySelector(".launch-btn").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Click to open the live app';
+    lb.addEventListener("click", function () { window.open(C.churn.app, "_blank", "noopener"); });
   }
 })();
 // ---- v9 extras: photo, certificate, thumbnails, videos, visitor stats ----
