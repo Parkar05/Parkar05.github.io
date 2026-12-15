@@ -252,3 +252,27 @@ body.home .note.info b{color:#CCFBF1}
 body.home .next .btn{background:var(--glass),rgba(12,19,35,.7)}
 body.home .next .btn:hover{border-color:rgba(45,212,191,.5)}
 body.home.proj section{padding:44px 0}
+
+/* ---------- featured 360 card: side-by-side layout ---------- */
+body.home .card.feature .fc-body{display:flex;flex-direction:column;gap:12px}
+body.home .card.feature .thumb.wide-pv{padding-top:0;height:auto;aspect-ratio:760/470;margin:-26px -26px 4px;background:transparent;border-bottom:1px solid var(--line)}
+body.home .card.feature .thumb.wide-pv .pv{padding:16px}
+body.home .card.feature .thumb.wide-pv .pv svg{filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+@media(min-width:1000px){
+  body.home .card.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;column-gap:8px;padding:0}
+  body.home .card.feature .fc-body{grid-column:1;grid-row:1;padding:40px 18px 40px 40px}
+  body.home .card.feature .thumb.wide-pv{grid-column:2;grid-row:1;margin:0;border:0;align-self:stretch;aspect-ratio:auto;min-height:360px;
+    background:radial-gradient(500px 300px at 60% 50%,rgba(45,212,191,.12),transparent 70%)}
+  body.home .card.feature .thumb.wide-pv .pv{padding:26px 26px 26px 6px;display:flex;align-items:center}
+  body.home .card.feature h3{font-size:30px;line-height:1.15}
+}
+body.home .card.feature:hover .thumb .pv{transform:scale(1.03) translateY(-4px)}
+body.home .thumb.wide-pv::after{display:none}
+/* chart motion when the card scrolls into view */
+body.home .pv .draw{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease .3s}
+body.home .card.in .pv .draw{stroke-dashoffset:0}
+body.home .pv .grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+body.home .pv .growx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .4s}
+body.home .card.in .pv .grow{transform:scaleY(1)}
+body.home .card.in .pv .growx{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){body.home .pv .draw{stroke-dashoffset:0}body.home .pv .grow,body.home .pv .growx{transform:none}}

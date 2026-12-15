@@ -135,9 +135,9 @@
     return '<path d="' + d + " L" + (x + w) + " " + (y + h) + " L" + x + " " + (y + h) + 'Z" fill="' + c + '" opacity=".12"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linejoin="round"/>';
   }
   function frame(inner) {
-    return '<svg viewBox="0 0 640 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A30"/><stop offset="1" stop-color="#0A1222"/></linearGradient></defs><rect width="640" height="330" fill="url(#bg)"/>' +
+    return '<svg viewBox="0 0 640 336" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A30"/><stop offset="1" stop-color="#0A1222"/></linearGradient></defs><rect width="640" height="336" fill="url(#bg)"/>' +
       '<rect x="0" y="0" width="640" height="28" fill="rgba(255,255,255,.03)"/><circle cx="18" cy="14" r="4" fill="#F87171" opacity=".7"/><circle cx="32" cy="14" r="4" fill="#FBBF24" opacity=".7"/><circle cx="46" cy="14" r="4" fill="#34D399" opacity=".7"/>' +
-      '<g transform="translate(0,12)">' + inner + "</g></svg>";
+      '<g transform="translate(0,8)">' + inner + "</g></svg>";
   }
   var PREV = {
     "b2b-360": function () {
@@ -166,13 +166,64 @@
       return frame(d + panel(20, 156, 600, 152) + rows + '<rect x="520" y="176" width="86" height="40" rx="8" fill="' + T + '" opacity=".15" stroke="' + T + '" stroke-opacity=".5"/><rect x="532" y="192" width="60" height="8" rx="4" fill="' + T + '"/>');
     }
   };
+  /* wide, uncropped preview for the featured 360 card */
+  PREV["b2b-360-wide"] = function () {
+    var o = '<svg viewBox="0 0 760 470" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1C33"/><stop offset="1" stop-color="#0A1222"/></linearGradient>' +
+      '<linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + T + '" stop-opacity=".35"/><stop offset="1" stop-color="' + T + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<rect width="760" height="470" rx="14" fill="url(#fbg)"/>';
+    // sidebar
+    o += '<rect x="0" y="0" width="150" height="470" rx="14" fill="rgba(255,255,255,.03)"/><rect x="136" y="0" width="14" height="470" fill="rgba(255,255,255,.03)"/>';
+    o += '<rect x="18" y="20" width="26" height="26" rx="7" fill="' + T + '" opacity=".9"/>' + line(52, 30, 70, G);
+    var nav = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    nav.forEach(function (a, i) { var y = 72 + i * 36; o += (a ? '<rect x="10" y="' + (y - 9) + '" width="126" height="28" rx="7" fill="' + T + '" opacity=".14"/><rect x="10" y="' + (y - 9) + '" width="3" height="28" rx="1.5" fill="' + T + '"/>' : "") + '<rect x="22" y="' + y + '" width="10" height="10" rx="3" fill="' + (a ? T : G) + '"/>' + line(40, y + 2, [62, 54, 70, 48, 66, 58, 50, 64, 56, 60][i], a ? "rgba(94,234,212,.7)" : G); });
+    // header
+    o += line(172, 24, 180, "rgba(255,255,255,.35)") + line(172, 40, 110, G) + '<rect x="640" y="20" width="96" height="24" rx="12" fill="' + P + '" stroke="' + S + '"/>' + line(656, 29, 64, G);
+    // KPI tiles
+    var kc = [T, V, A, T], kw = 132;
+    for (var i = 0; i < 4; i++) {
+      var x = 172 + i * (kw + 10), y = 62;
+      o += panel(x, y, kw, 76) + line(x + 12, y + 12, 56, G) + '<rect x="' + (x + 12) + '" y="' + (y + 26) + '" width="62" height="16" rx="4" fill="#fff" opacity=".9"/>' +
+        '<rect x="' + (x + 82) + '" y="' + (y + 27) + '" width="38" height="14" rx="7" fill="' + (i === 2 ? R : T) + '" opacity=".22"/>' +
+        '<path class="draw" d="M' + (x + 12) + ' ' + (y + 64) + ' l14 -6 l14 3 l14 -8 l14 2 l14 -9 l14 4 l14 -10 l14 3" fill="none" stroke="' + kc[i] + '" stroke-width="2" stroke-linecap="round"/>';
+    }
+    // waterfall
+    o += panel(172, 150, 330, 170) + line(186, 164, 120, "rgba(255,255,255,.3)");
+    var wf = [[.62, 0, T], [.16, .62, V], [.1, .78, V], [-.14, .88, R], [.08, .74, V], [.82, 0, T]], bw = 36;
+    wf.forEach(function (b, i) {
+      var top = b[0] >= 0 ? b[1] + b[0] : b[1], h = Math.abs(b[0]), x = 196 + i * 50, base = 304, sc = 120;
+      o += '<rect class="grow" x="' + x + '" y="' + (base - top * sc) + '" width="' + bw + '" height="' + (h * sc) + '" rx="4" fill="' + b[2] + '"/>';
+      if (i < 5) o += '<path d="M' + (x + bw) + ' ' + (base - (b[0] >= 0 ? top : b[1] + b[0]) * sc) + 'h14" stroke="' + G + '" stroke-dasharray="3 3"/>';
+    });
+    // actual vs budget lines
+    o += panel(512, 150, 228, 170) + line(526, 164, 90, "rgba(255,255,255,.3)");
+    o += '<path d="M526 290 L556 276 L586 280 L616 258 L646 262 L676 240 L706 232 L726 220 L726 306 L526 306Z" fill="url(#fa)"/>';
+    o += '<path class="draw" d="M526 290 L556 276 L586 280 L616 258 L646 262 L676 240 L706 232 L726 220" fill="none" stroke="' + T + '" stroke-width="2.5" stroke-linejoin="round"/>';
+    o += '<path d="M526 284 L556 280 L586 272 L616 266 L646 258 L676 252 L706 244 L726 238" fill="none" stroke="' + V + '" stroke-width="2" stroke-dasharray="5 4"/>';
+    // donut + horizontal bars + mini columns
+    o += panel(172, 332, 170, 122) + donut(222, 393, 32, .72, T) + '<circle cx="222" cy="393" r="32" fill="none" stroke="' + V + '" stroke-width="9" stroke-dasharray="' + (2 * Math.PI * 32 * .18) + ' 999" transform="rotate(169 222 393)"/>' + line(270, 370, 52, G) + line(270, 388, 40, G) + line(270, 406, 46, G);
+    o += panel(352, 332, 210, 122);
+    [.92, .76, .64, .5, .38].forEach(function (v, i) { var y = 350 + i * 20; o += line(366, y + 1, 40, G) + '<rect x="414" y="' + y + '" width="132" height="8" rx="4" fill="' + G + '"/><rect class="growx" x="414" y="' + y + '" width="' + (132 * v) + '" height="8" rx="4" fill="' + [T, T, V, V, A][i] + '"/>'; });
+    o += panel(572, 332, 168, 122);
+    [.5, .7, .45, .85, .6, .9, .7, .95].forEach(function (v, i) { o += '<rect class="grow" x="' + (586 + i * 18) + '" y="' + (440 - v * 80) + '" width="11" height="' + (v * 80) + '" rx="2.5" fill="' + (i % 2 ? V : T) + '"/>'; });
+    return o + "</svg>";
+  };
+  var fc = $(".grid > .card.feature");
+  if (fc) {
+    var body = document.createElement("div"); body.className = "fc-body";
+    Array.prototype.slice.call(fc.children).forEach(function (ch) { if (!ch.classList.contains("thumb")) body.appendChild(ch); });
+    fc.appendChild(body);
+  }
+
   $$(".grid > .card").forEach(function (card) {
     var key = (card.getAttribute("href") || "").replace(/^.*\//, "").replace(".html", "");
     var th = $(".thumb", card);
     if (th && th.classList.contains("has")) return;   // a real screenshot is configured
     if (!PREV[key]) return;
     if (!th) { th = document.createElement("div"); th.className = "thumb"; card.insertBefore(th, card.firstChild); }
-    th.innerHTML = '<div class="pv" aria-hidden="true">' + PREV[key]() + "</div>";
+    var wide = card.classList.contains("feature") && PREV[key + "-wide"];
+    th.innerHTML = '<div class="pv" aria-hidden="true">' + (wide ? PREV[key + "-wide"]() : PREV[key]()) + "</div>";
+    if (wide) th.classList.add("wide-pv");
   });
 
   /* ---------- hero canvas: drifting data network + flowing trend lines ---------- */
