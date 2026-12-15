@@ -8,6 +8,7 @@
   var bar = document.createElement("div"); bar.className = "scroll-bar"; document.body.appendChild(bar);
   var nav = $(".nav");
   var sections = $$("main > header.hero, main > section[id]");
+  var isSub = document.body.classList.contains("proj");
   var labels = { hero: "Home", projects: "Projects", skills: "Skills", experience: "Experience", about: "About", contact: "Contact" };
   var dots = document.createElement("nav"); dots.className = "side-dots"; dots.setAttribute("aria-label", "Section progress");
   sections.forEach(function (s) {
@@ -15,15 +16,15 @@
     var a = document.createElement("a"); a.href = "#" + id; a.dataset.sec = id;
     a.innerHTML = "<span>" + (labels[id] || id) + "</span>"; dots.appendChild(a);
   });
-  document.body.appendChild(dots);
+  if (!isSub && sections.length) document.body.appendChild(dots);
   function onScroll() {
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
     if (nav) nav.classList.toggle("scrolled", h.scrollTop > 10);
-    var cur = sections[0].id, mid = window.innerHeight * 0.35;
+    var cur = sections.length ? sections[0].id : "", mid = window.innerHeight * 0.35;
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= mid) cur = s.id; });
     $$(".side-dots a").forEach(function (a) { a.classList.toggle("active", a.dataset.sec === cur); });
-    $$(".nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href").split("#")[1] === cur); });
+    if (!isSub) $$(".nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href").split("#")[1] === cur); });
     var tl = $(".timeline"), fill = $(".tl-fill");
     if (tl && fill) {
       var r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
@@ -51,7 +52,8 @@
   var groups = [
     [".hero-grid > div:first-child > *", 0.08], [".snap", 0], ["section .eyebrow, section h2, section .sub, .desk-note.home", 0.05],
     [".grid > .card", 0.08], [".skillgrid > .skill", 0.06], [".timeline > .job", 0.05],
-    [".about > div:first-child > *, .howiwork .hw", 0.05], [".facts", 0], [".contact", 0]
+    [".about > div:first-child > *, .howiwork .hw", 0.05], [".facts", 0], [".contact", 0],
+    [".phead > *", 0.07], [".meta > div", 0.07], [".two > .panel", 0.1], [".pages > .page", 0.05], [".flow", 0], [".note", 0], [".next", 0]
   ];
   groups.forEach(function (g) {
     var els = $$(g[0]);
