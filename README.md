@@ -1,6 +1,6 @@
 # Mohammed Ali Parkar · Data & BI Analyst Portfolio
 
-**🌐 Live site: [parkar05.github.io](https://parkar05.github.io)**
+**Live site: [parkar05.github.io](https://parkar05.github.io)**
 
 BI, Data & Business Analyst based in Kuwait, open to roles across the GCC. 4+ years in data roles across telecom, entertainment, marketing & advertising and software. I build Power BI reports, SQL reporting datasets, Python automation and machine-learning models that management and business teams use every day.
 
@@ -24,9 +24,8 @@ BI, Data & Business Analyst based in Kuwait, open to roles across the GCC. 4+ ye
 - **Platforms:** Salesforce, Siebel, SharePoint, Git & GitHub
 
 ## Contact
-📧 [mohammedaliparkar123@gmail.com](mailto:mohammedaliparkar123@gmail.com) · 💼 [LinkedIn](https://www.linkedin.com/in/mohammedaliparkar/) · 📄 [CV](https://parkar05.github.io/assets/Mohammed_Parkar_CV.pdf)
+[mohammedaliparkar123@gmail.com](mailto:mohammedaliparkar123@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mohammedaliparkar/) · [CV](https://parkar05.github.io/assets/Mohammed_Parkar_CV.pdf)
 
-Available to join after 18 Jan 2027.
 
 ---
 <sub>Built with plain HTML, CSS & JavaScript, hosted on GitHub Pages. Setup notes: [SETUP.md](SETUP.md).</sub>
