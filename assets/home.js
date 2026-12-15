@@ -36,7 +36,7 @@
 
   /* ---------- rotating headline ---------- */
   var rot = $("#rot");
-  if (rot && !reduce) {
+  if (false) {
     var words = ["clear decisions.", "trusted reports.", "measurable impact.", "daily actions."], wi = 0;
     var typeTo = function (txt, done) {
       var cur = rot.textContent, i = cur.length;
@@ -81,7 +81,7 @@
     };
     var sio = "IntersectionObserver" in window ? new IntersectionObserver(function (e) { if (e[0].isIntersecting) runCounters(); }, { threshold: .3 }) : null;
     sio ? sio.observe(snap) : runCounters();
-    if (!reduce && window.matchMedia("(hover:hover)").matches) {
+    if (false) {
       snap.addEventListener("mousemove", function (e) {
         var r = snap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         snap.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
@@ -213,13 +213,20 @@
     var body = document.createElement("div"); body.className = "fc-body";
     Array.prototype.slice.call(fc.children).forEach(function (ch) { if (!ch.classList.contains("thumb")) body.appendChild(ch); });
     fc.appendChild(body);
+    var hasShot = fc.querySelector(".thumb.has");
+    if (!hasShot) {
+      var st = document.createElement("div"); st.className = "fc-stats";
+      st.innerHTML = [["13", "drill-through pages"], ["70", "tables in one model"], ["400+", "DAX measures"], ["5", "source systems"]]
+        .map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("");
+      fc.appendChild(st);
+    }
   }
 
   $$(".grid > .card").forEach(function (card) {
     var key = (card.getAttribute("href") || "").replace(/^.*\//, "").replace(".html", "");
     var th = $(".thumb", card);
     if (th && th.classList.contains("has")) return;   // a real screenshot is configured
-    if (!PREV[key]) return;
+    if (!PREV[key] || !window.SHOW_ILLUSTRATIONS) return;
     if (!th) { th = document.createElement("div"); th.className = "thumb"; card.insertBefore(th, card.firstChild); }
     var wide = card.classList.contains("feature") && PREV[key + "-wide"];
     th.innerHTML = '<div class="pv" aria-hidden="true">' + (wide ? PREV[key + "-wide"]() : PREV[key]()) + "</div>";
@@ -232,8 +239,8 @@
     var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), pts = [], mouse = { x: -999, y: -999 }, t = 0, running = true;
     var resize = function () {
       var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(90, W * H / 16000)); pts = [];
-      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .6 });
+      var n = Math.round(Math.min(55, W * H / 26000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: Math.random() * 1.6 + .6 });
     };
     resize(); window.addEventListener("resize", resize);
     cv.parentNode.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
@@ -250,19 +257,16 @@
     var draw = function () {
       if (!running) return;
       t += 0.012; ctx.clearRect(0, 0, W, H);
-      wave(H * .78, 26, .006, 1, "rgba(45,212,191,.22)", 2);
-      wave(H * .84, 18, .008, -.8, "rgba(129,140,248,.18)", 1.5);
-      wave(H * .9, 12, .011, 1.3, "rgba(45,212,191,.10)", 1);
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i]; p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
         var dxm = p.x - mouse.x, dym = p.y - mouse.y, dm = Math.sqrt(dxm * dxm + dym * dym);
-        if (dm < 120) { p.x += dxm / dm * .8; p.y += dym / dm * .8; }
+        
         for (var j = i + 1; j < pts.length; j++) {
           var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-          if (d < 14000) { ctx.strokeStyle = "rgba(94,234,212," + (0.14 * (1 - d / 14000)) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          if (d < 14000) { ctx.strokeStyle = "rgba(148,163,184," + (0.10 * (1 - d / 14000)) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
-        ctx.fillStyle = i % 5 ? "rgba(94,234,212,.55)" : "rgba(165,180,252,.7)";
+        ctx.fillStyle = i % 6 ? "rgba(148,163,184,.35)" : "rgba(45,212,191,.55)";
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       }
       requestAnimationFrame(draw);
