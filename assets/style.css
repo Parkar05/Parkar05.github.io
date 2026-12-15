@@ -320,3 +320,10 @@ pre .s{color:#FCD34D}
 .embed .embed-open:hover .embed-open-btn{transform:scale(1.08)}
 .embed-open-btn svg{width:16px;height:16px}
 .launch-btn svg{width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+
+/* About: how I work */
+.howiwork{margin-top:6px}
+.howiwork .hw{position:relative;padding:12px 0 12px 18px;border-left:2px solid var(--line)}
+.howiwork .hw::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--accent,#0F9F86)}
+.howiwork .hw b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.howiwork .hw span{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.55}
