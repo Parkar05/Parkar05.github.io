@@ -16,7 +16,7 @@
     var a = document.createElement("a"); a.href = "#" + id; a.dataset.sec = id;
     a.innerHTML = "<span>" + (labels[id] || id) + "</span>"; dots.appendChild(a);
   });
-  if (!isSub && sections.length) document.body.appendChild(dots);
+  /* side dots not used in the light theme */
   function onScroll() {
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
